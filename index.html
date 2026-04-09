@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TelePrompter">
+    <title>Connor's TelePrompter</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ===================== MAIN MENU SCREEN ===================== -->
+    <div id="menuScreen" class="screen active">
+        <div class="menu-container">
+            <div class="app-logo">
+                <div class="logo-icon-big">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="8" width="56" height="40" rx="4" stroke="currentColor" stroke-width="3"/>
+                        <line x1="16" y1="20" x2="48" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="12" y1="28" x2="52" y2="28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="16" y1="36" x2="48" y2="36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="24" y1="52" x2="40" y2="52" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="32" y1="48" x2="32" y2="56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1>Connor's TelePrompter</h1>
+                <p class="tagline">Record. Generate. Dominate.</p>
+            </div>
+
+            <div class="menu-actions">
+                <button class="menu-btn primary-btn" id="btnAIShow">
+                    <span class="btn-icon">&diamondsuit;</span>
+                    AI Show Generator
+                </button>
+                <button class="menu-btn primary-btn" id="btnFatShow" style="background: linear-gradient(135deg, #00B894, #00D2FF); box-shadow: 0 4px 20px rgba(0,184,148,0.4);">
+                    <span class="btn-icon">&hearts;</span>
+                    Last Addiction Show
+                </button>
+                <button class="menu-btn primary-btn" id="btnRealEstateShow" style="background: linear-gradient(135deg, #D4A574, #C0392B); box-shadow: 0 4px 20px rgba(192,57,43,0.4);">
+                    <span class="btn-icon">&house;</span>
+                    Real Estate Show
+                </button>
+                <button class="menu-btn secondary-btn" id="btnNewScript">
+                    <span class="btn-icon">+</span>
+                    Custom Script
+                </button>
+                <button class="menu-btn secondary-btn" id="btnContentStudio">
+                    <span class="btn-icon">&starf;</span>
+                    Content Studio
+                </button>
+                <button class="menu-btn secondary-btn" id="btnImageStudio">
+                    <span class="btn-icon">&loz;</span>
+                    Thumbnail Studio
+                </button>
+            </div>
+
+            <div class="menu-footer">
+                <div class="brand-links">
+                    <a href="https://codedbyconnor.com" target="_blank">CodedByConnor</a>
+                    <a href="https://connorwithhonor.com" target="_blank">ConnorWithHonor</a>
+                    <a href="https://honorelevate.com" target="_blank">HonorElevate</a>
+                    <a href="https://scv123.com" target="_blank">SCV123</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SHOW GENERATOR SCREEN ===================== -->
+    <div id="showGenScreen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" data-target="menuScreen">&larr;</button>
+            <h2 id="showGenTitle">AI Show Generator</h2>
+            <div></div>
+        </div>
+        <div class="content-studio">
+            <!-- Status Display -->
+            <div id="showGenStatus" class="studio-section" style="display:none;">
+                <div class="status-card">
+                    <div class="status-spinner" id="showSpinner"></div>
+                    <p id="showStatusText">Initializing...</p>
+                    <div class="progress-steps">
+                        <div class="step" id="step1"><span class="step-dot"></span> Research</div>
+                        <div class="step" id="step2"><span class="step-dot"></span> Analyze</div>
+                        <div class="step" id="step3"><span class="step-dot"></span> Write Script</div>
+                        <div class="step" id="step4"><span class="step-dot"></span> Ready</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Options (shown before generation) -->
+            <div id="showGenOptions">
+                <div class="studio-section">
+                    <h3 id="showGenSubtitle">Today's AI Show</h3>
+                    <p class="helper-text" id="showGenDesc">Scans the last 24 hours of top-performing AI content from YouTube, Reddit, X, and news sources. Assembles a complete teleprompter script in your voice.</p>
+                </div>
+
+                <div class="studio-section">
+                    <h3>Additional Context (Optional)</h3>
+                    <textarea id="showCustomNotes" placeholder="Paste email notes, talking points, or anything you want included in today's show...&#10;&#10;Example: 'I saw something about OpenAI releasing a new model, make sure to cover that. Also mention the AI workshop I'm doing next week at HonorElevate.com'"></textarea>
+                </div>
+
+                <div class="studio-section">
+                    <h3>Lookback Period</h3>
+                    <div class="lookback-options">
+                        <label class="radio-card">
+                            <input type="radio" name="lookback" value="24" checked>
+                            <span>Last 24 Hours</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="lookback" value="72">
+                            <span>Last 3 Days</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="lookback" value="168">
+                            <span>Last Week</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="menu-btn primary-btn" id="btnGenerateShow" style="margin-top: 8px;">
+                    <span class="btn-icon">&starf;</span>
+                    Generate Today's Show
+                </button>
+            </div>
+
+            <!-- Research Results Preview -->
+            <div id="showResearchPreview" class="studio-section" style="display:none;">
+                <h3>Research Found</h3>
+                <div id="researchSummary" class="content-output-box"></div>
+            </div>
+
+            <!-- Generated Script -->
+            <div id="showScriptResult" class="studio-section" style="display:none;">
+                <h3>Your Script is Ready</h3>
+                <textarea id="generatedScript" class="generated-script-area" readonly></textarea>
+
+                <!-- YouTube URL for news site embed -->
+                <div class="youtube-url-section" style="margin-top: 12px;">
+                    <label style="font-size: 13px; color: #a0a0c0; display: block; margin-bottom: 6px;">YouTube URL (paste after upload - embeds on HonorNewsNow.com)</label>
+                    <input type="text" id="showYoutubeUrl" placeholder="https://youtube.com/watch?v=..." class="text-input" style="margin-bottom: 8px;">
+                </div>
+
+                <div class="script-actions">
+                    <button class="menu-btn primary-btn" id="btnSendToTeleprompter">
+                        <span class="btn-icon">&rarr;</span>
+                        Send to Teleprompter
+                    </button>
+                    <button class="menu-btn secondary-btn" id="btnPublishToNews" style="background: linear-gradient(135deg, #00B894, #00D2FF); border-color: transparent;">
+                        <span class="btn-icon">&uarr;</span>
+                        Publish to News Site
+                    </button>
+                    <button class="menu-btn secondary-btn" id="btnEditScript">
+                        <span class="btn-icon">&hellip;</span>
+                        Edit Script
+                    </button>
+                    <button class="menu-btn secondary-btn" id="btnCopyScript">
+                        <span class="btn-icon">&crarr;</span>
+                        Copy Script
+                    </button>
+                    <button class="menu-btn secondary-btn" id="btnGenerateAllContent">
+                        <span class="btn-icon">&starf;</span>
+                        Generate All Social Content
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI-Generated Social Content -->
+            <div id="showContentResult" class="studio-section" style="display:none;">
+                <h3>Social Media Content</h3>
+                <div id="aiContentOutput" class="content-output"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SCRIPT ENTRY SCREEN ===================== -->
+    <div id="scriptScreen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" data-target="menuScreen">&larr;</button>
+            <h2>Enter Your Script</h2>
+            <button class="action-btn" id="btnStartTeleprompter">GO</button>
+        </div>
+        <div class="script-entry">
+            <textarea id="scriptText" placeholder="Paste or type your script here...&#10;&#10;Tip: The text will scroll smoothly on the teleprompter screen with your camera feed visible behind it."></textarea>
+            <div class="script-tools">
+                <div class="speed-control">
+                    <label>Scroll Speed</label>
+                    <input type="range" id="speedSlider" min="0.5" max="8" step="0.5" value="2.5">
+                    <span id="speedValue">2.5</span>
+                </div>
+                <div class="font-control">
+                    <label>Font Size</label>
+                    <input type="range" id="fontSlider" min="18" max="72" step="2" value="36">
+                    <span id="fontValue">36px</span>
+                </div>
+                <div class="mirror-control">
+                    <label>
+                        <input type="checkbox" id="mirrorToggle">
+                        Mirror Text (for beam splitter)
+                    </label>
+                </div>
+                <div class="camera-control">
+                    <label>
+                        <input type="checkbox" id="cameraToggle" checked>
+                        Show Camera Behind Text
+                    </label>
+                </div>
+                <div class="opacity-control">
+                    <label>Text Opacity</label>
+                    <input type="range" id="opacitySlider" min="0.3" max="1" step="0.05" value="0.85">
+                    <span id="opacityValue">85%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== TELEPROMPTER SCREEN ===================== -->
+    <div id="teleprompterScreen" class="screen">
+        <!-- Camera feed behind text -->
+        <video id="cameraFeed" autoplay playsinline muted></video>
+        <div class="camera-overlay"></div>
+
+        <!-- Scrolling text area -->
+        <div id="prompterArea" class="prompter-area">
+            <div id="prompterContent" class="prompter-content">
+                <!-- Script text will be injected here -->
+            </div>
+        </div>
+
+        <!-- Guide line - center of screen -->
+        <div class="guide-line"></div>
+
+        <!-- Countdown overlay -->
+        <div id="countdownOverlay" class="countdown-overlay">
+            <div id="countdownNumber" class="countdown-number">3</div>
+        </div>
+
+        <!-- Status indicators -->
+        <div class="prompter-status">
+            <div id="statusPaused" class="status-badge paused" style="display:none;">PAUSED - Release to Resume</div>
+            <div id="statusScrolling" class="status-badge scrolling" style="display:none;">SCROLLING</div>
+        </div>
+
+        <!-- Control bar (tap to show/hide) -->
+        <div id="controlBar" class="control-bar">
+            <button class="ctrl-btn" id="btnRestart" title="Restart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+            </button>
+            <button class="ctrl-btn" id="btnSlower" title="Slower">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="speed-display" id="liveSpeed">2.5x</div>
+            <button class="ctrl-btn" id="btnFaster" title="Faster">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button class="ctrl-btn" id="btnExit" title="Exit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- ===================== CONTENT STUDIO SCREEN ===================== -->
+    <div id="contentScreen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" data-target="menuScreen">&larr;</button>
+            <h2>Content Studio</h2>
+            <div></div>
+        </div>
+        <div class="content-studio">
+            <!-- Step 1: Script Input -->
+            <div class="studio-section">
+                <h3>1. Your Script / Transcript</h3>
+                <textarea id="contentScript" placeholder="Paste the script you just recorded from, or paste a transcript..."></textarea>
+                <button class="menu-btn primary-btn" id="btnUsePrompterScript">Use Teleprompter Script</button>
+            </div>
+
+            <!-- Step 2: YouTube URL (optional) -->
+            <div class="studio-section">
+                <h3>2. YouTube Video URL (after upload)</h3>
+                <input type="text" id="youtubeUrl" placeholder="https://youtube.com/watch?v=..." class="text-input">
+            </div>
+
+            <!-- Step 3: Generate Content -->
+            <div class="studio-section">
+                <h3>3. Generate Content</h3>
+                <div class="generate-grid">
+                    <button class="gen-btn" data-type="youtube-title">
+                        <span class="gen-icon">&#9658;</span>
+                        YouTube Title
+                    </button>
+                    <button class="gen-btn" data-type="youtube-desc">
+                        <span class="gen-icon">&#9658;</span>
+                        YouTube Description
+                    </button>
+                    <button class="gen-btn" data-type="youtube-hashtags">
+                        <span class="gen-icon">#</span>
+                        YouTube Hashtags
+                    </button>
+                    <button class="gen-btn" data-type="instagram">
+                        <span class="gen-icon">&#9632;</span>
+                        Instagram Post
+                    </button>
+                    <button class="gen-btn" data-type="facebook">
+                        <span class="gen-icon">f</span>
+                        Facebook Post
+                    </button>
+                    <button class="gen-btn" data-type="linkedin">
+                        <span class="gen-icon">in</span>
+                        LinkedIn Post
+                    </button>
+                    <button class="gen-btn" data-type="twitter">
+                        <span class="gen-icon">X</span>
+                        X/Twitter Post
+                    </button>
+                    <button class="gen-btn" data-type="tiktok">
+                        <span class="gen-icon">&#9835;</span>
+                        TikTok Caption
+                    </button>
+                    <button class="gen-btn" data-type="all">
+                        <span class="gen-icon">&starf;</span>
+                        Generate ALL
+                    </button>
+                </div>
+            </div>
+
+            <!-- Output Area -->
+            <div class="studio-section" id="outputSection" style="display:none;">
+                <h3>Generated Content</h3>
+                <div id="contentOutput" class="content-output"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== THUMBNAIL STUDIO SCREEN ===================== -->
+    <div id="imageScreen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" data-target="menuScreen">&larr;</button>
+            <h2>Thumbnail Studio</h2>
+            <div></div>
+        </div>
+        <div class="image-studio">
+            <div class="studio-section">
+                <h3>Upload Your Photo</h3>
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="imageUpload" accept="image/*" hidden>
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" width="48" height="48">
+                            <rect x="4" y="8" width="40" height="32" rx="4"/>
+                            <circle cx="16" cy="20" r="4"/>
+                            <path d="M4 32l12-10 8 8 8-6 12 10"/>
+                        </svg>
+                        <p>Tap to upload your photo</p>
+                    </div>
+                    <img id="uploadedImage" class="uploaded-image" style="display:none;">
+                </div>
+            </div>
+
+            <div class="studio-section">
+                <h3>Topic / Title</h3>
+                <input type="text" id="thumbTitle" placeholder="What's the video about?" class="text-input">
+                <button class="menu-btn primary-btn" id="btnUseTitleFromScript">Pull from Script</button>
+            </div>
+
+            <div class="studio-section">
+                <h3>Generate Thumbnail Sizes</h3>
+                <p class="helper-text">Mr. Beast Protocol: Bold text, expressive face, high contrast, bright colors, minimal clutter.</p>
+                <div class="thumb-grid">
+                    <div class="thumb-card">
+                        <div class="thumb-preview" id="ytThumb" data-ratio="16:9">
+                            <canvas id="canvasYT" width="1280" height="720"></canvas>
+                        </div>
+                        <div class="thumb-info">
+                            <strong>YouTube</strong> - 1280 x 720 (16:9)
+                            <button class="download-btn" data-canvas="canvasYT" data-name="youtube-thumbnail">Download</button>
+                        </div>
+                    </div>
+                    <div class="thumb-card">
+                        <div class="thumb-preview" id="fbThumb" data-ratio="851:315">
+                            <canvas id="canvasFB" width="851" height="315"></canvas>
+                        </div>
+                        <div class="thumb-info">
+                            <strong>Facebook</strong> - 851 x 315
+                            <button class="download-btn" data-canvas="canvasFB" data-name="facebook-cover">Download</button>
+                        </div>
+                    </div>
+                    <div class="thumb-card">
+                        <div class="thumb-preview" id="igThumb" data-ratio="1:1">
+                            <canvas id="canvasIG" width="1080" height="1080"></canvas>
+                        </div>
+                        <div class="thumb-info">
+                            <strong>Instagram</strong> - 1080 x 1080 (1:1)
+                            <button class="download-btn" data-canvas="canvasIG" data-name="instagram-square">Download</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="menu-btn primary-btn" id="btnGenerateThumbs">Generate Thumbnails</button>
+            </div>
+
+            <div class="studio-section">
+                <h3>AI Thumbnail Prompt</h3>
+                <p class="helper-text">Copy this prompt into an AI image tool (Midjourney, DALL-E, etc.) for a professional thumbnail:</p>
+                <div id="aiPromptOutput" class="content-output-box">
+                    <p class="placeholder-text">Generate thumbnails above to get your AI prompt</p>
+                </div>
+                <button class="copy-btn" id="btnCopyAiPrompt" style="display:none;">Copy AI Prompt</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
